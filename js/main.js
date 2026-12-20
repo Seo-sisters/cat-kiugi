@@ -187,6 +187,12 @@ $('#length').onclick = e => { const b = e.target.closest('button'); if (!b) retu
 function wake() { document.body.classList.remove('asleep'); newJob(); if (mode) mode.end(false); timers = []; document.body.classList.remove('storm', 'snowy'); $('#fade').classList.remove('on'); cat.front = cat.look = 0; cat.spin = null; if (room === 'out' || room === 'clinic') setRoom('living'); document.querySelectorAll('.carton,.ball,.wand,.soap,.tuft,.fly,.evt').forEach(e => e.remove()); $('#quiz').hidden = $('#close').hidden = $('#hint').hidden = true; queued = null; busy = false; ending = false; guide = null; cat.hidden = false; cat.perch = null; $('#pads').hidden = true; stopCat(); [cat.x, cat.y] = SPOT.center; setPose('sit'); setPart('morning', true); eventIn = 40; treasureIn = 20; }
 $('#nextDay').onclick = $('#again').onclick = () => { wake(); startDay(); begin(); };
 $('#reset').onclick = () => { if (!resetArmed) { resetArmed = true; $('#reset').textContent = '한 번 더 누르면 모두 지워져요'; return; } { const m = S.dayMinutes; S = newSave(); S.dayMinutes = m; if (speed !== 1) speed = m; } setRoom('living'); writeSave(); wake(); drawUI(); show('title'); };
+// 패드에서 빠르게 두드리거나 두 손가락을 대도 화면이 커지거나 밀리지 않게
+const inCard = e => e.target.closest && e.target.closest('.card'); let lastTap = 0;
+for (const t of ['gesturestart', 'gesturechange', 'dblclick']) document.addEventListener(t, e => e.preventDefault(), { passive: false });
+document.addEventListener('touchmove', e => { if (!inCard(e) || e.touches.length > 1) e.cancelable && e.preventDefault(); }, { passive: false });
+document.addEventListener('touchend', e => { const n = Date.now(); if (n - lastTap < 400 && e.target.closest && e.target.closest('#stage,#close')) e.cancelable && e.preventDefault(); lastTap = n; }, { passive: false });
+addEventListener('scroll', () => { if (scrollX || scrollY) scrollTo(0, 0); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(false); });
 addEventListener('pagehide', writeSave); document.addEventListener('dragstart', e => e.preventDefault()); document.addEventListener('contextmenu', e => e.preventDefault());
 
