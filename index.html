@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>우리집 코큰이</title>
+<meta name="description" content="아기 고양이 코큰이를 돌보는 어린이용 게임">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#e9c9b4">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="코큰이"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-part="morning">
+<main id="stage"><div id="room">
+  <img class="win morning" src="img/window_morning.webp" alt=""><img class="win day" src="img/window_day.webp" alt=""><img class="win evening" src="img/window_evening.webp" alt=""><img class="win night" src="img/window_night.webp" alt="">
+  <div id="sky" class="out"></div><div id="outside"></div><img class="shell living" src="img/room.webp" alt="거실"><img class="shell my" src="img/room_my.webp" alt="내 방"><img class="shell out" src="img/room_out.webp" alt="아파트 앞 산책길"><img class="shell clinic" src="img/R1.webp" alt="동물병원"><img class="my" id="nofloor" src="img/room_my_floor.webp" alt="">
+  <div id="floor"><div class="prop" id="rug"></div><div class="prop" id="bed"></div><div class="prop" id="litter"></div><div class="prop" id="food"></div><div class="prop" id="water"></div>
+    <div id="cat"><span class="shade"></span><span class="hop"><span class="breath"><span class="flip"></span></span></span></div></div>
+  <div id="tint"></div><div class="my" id="glass"><img class="win morning" src="img/mywin_morning.webp" alt=""><img class="win day" src="img/mywin_day.webp" alt=""><img class="win evening" src="img/mywin_evening.webp" alt=""><img class="win night" src="img/mywin_night.webp" alt=""></div><div id="top"><div id="tool" hidden></div></div><div id="bubble" role="status"></div>
+</div></main>
+<div id="hud"><div id="clock"></div><button id="toAlbum" aria-label="앨범"></button><button id="sound"></button><button id="gear" aria-label="보호자 화면, 길게 누르기"></button></div>
+<ul id="needs"></ul>
+<div id="close" hidden><div id="sand"></div></div>
+<div id="quiz" hidden><div id="qPic"></div><div id="qAsk"></div><div id="qOpts"></div></div>
+<div id="fade"></div><button id="door"></button><button id="walk" aria-label="산책 가기"><b>◀</b> 산책</button>
+<div id="toast" hidden></div>
+<div id="dock"><div id="hint" hidden><span id="hintText"></span><button id="stop">그만하기</button></div><div id="sickbar" hidden><span id="sickText"></span><button id="toClinic">병원 가기</button></div><div id="pads" hidden><button data-n="0" aria-label="도" style="background:#c4472f"></button><button data-n="1" aria-label="레" style="background:#d9833b"></button><button data-n="2" aria-label="미" style="background:#e8a92d"></button><button data-n="3" aria-label="솔" style="background:#3f8f7c"></button><button data-n="4" aria-label="라" style="background:#3f83b5"></button></div><div id="tray" hidden></div><nav id="acts" aria-label="돌보기"></nav></div>
+<section class="screen" id="title"><div><h1>우리집 코큰이</h1><button class="go" id="start">코큰이 만나기</button></div></section>
+<section class="screen" id="pause" hidden><div class="card"><p></p><button class="go" id="resume">다시 놀기</button></div></section>
+<section class="screen" id="sleeping" hidden><div class="card"><p>코큰이가 자고 있어. 내일 또 만나!</p><button class="go" id="seePhotos">앨범 보기</button><button class="link" id="again">시험용: 지금 새 하루 시작</button></div></section>
+<section class="screen" id="album" hidden><div class="card"><h2></h2><div id="photos"></div><h3>코큰이의 보물</h3><ul id="found"></ul><h3>발견한 버릇</h3><ul id="habits"></ul><button class="go" id="albumClose">닫기</button></div></section>
+<section class="screen" id="parent" hidden><div class="card"><h2>보호자 화면</h2><h3>하루 시간</h3><div id="length"><button data-m="5">5분</button><button data-m="10">10분</button><button data-m="20">20분</button></div><h3>시험용</h3><p style="font-size:16px;margin-bottom:8px">이벤트 바로 보기</p><div id="evList"></div><button class="plain" id="speed"></button><button class="plain" id="nextDay">바로 새 하루 시작</button><button class="plain" id="reset">처음부터 다시</button><p style="font-size:15px">기록은 이 기기에만 저장돼요.</p><button class="go" id="parentClose">닫기</button></div></section>
+<script src="data/balance.js"></script><script src="data/lines.js"></script><script src="data/quiz.js"></script><script src="js/art.js"></script><script src="js/save.js"></script><script src="js/sound.js"></script><script src="js/cat.js"></script><script src="js/play.js"></script><script src="js/events.js"></script><script src="js/habits.js"></script><script src="js/more.js"></script><script src="js/outing.js"></script><script src="js/main.js"></script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js'));</script>
+</body>
+</html>
